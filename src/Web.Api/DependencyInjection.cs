@@ -89,7 +89,7 @@ public static class DependencyInjection
 
     private static IServiceCollection AddDatabase(this IServiceCollection services, IConfiguration configuration)
     {
-        string? connectionString = configuration.GetConnectionString("Database");
+        string? connectionString = DatabaseConnection.Read(configuration);
 
         services.AddDbContext<ApplicationDbContext>(
             options => options
@@ -104,7 +104,7 @@ public static class DependencyInjection
     {
         services
             .AddHealthChecks()
-            .AddNpgSql(configuration.GetConnectionString("Database")!);
+            .AddNpgSql(DatabaseConnection.Read(configuration)!);
 
         return services;
     }
