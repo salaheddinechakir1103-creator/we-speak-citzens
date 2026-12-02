@@ -1,0 +1,132 @@
+/* ============================================================================
+   MAISON DE L'ORALITÉ — Jetons de conception
+   Source : Charte graphique MO + CDC §7 (Identité graphique)
+   Ce fichier est le seul endroit où une valeur de couleur, de type ou
+   d'espacement est déclarée. Tout le reste s'y réfère.
+   ============================================================================ */
+
+/* --- Typographie ---------------------------------------------------------
+   CDC §7 : « L'architecture CSS devra permettre de remplacer ultérieurement
+   Monagh par sa version définitive sans devoir reconstruire le site. »
+   Monagh est donc appelée EN PREMIER dans la pile. Tant que le fichier de
+   police n'est pas livré, le navigateur retombe sur Jost, géométrique et
+   proche du dessin de Monagh. Le jour où Monagh arrive : décommenter le
+   bloc @font-face ci-dessous, rien d'autre ne bouge.
+   Idem pour Caviar Dreams (corps de texte) → Questrial en attente.
+   ------------------------------------------------------------------------- */
+
+/*
+@font-face{
+  font-family:'Monagh';
+  src:url('../fonts/Monagh.woff2') format('woff2');
+  font-display:swap;
+}
+@font-face{
+  font-family:'Caviar Dreams';
+  src:url('../fonts/CaviarDreams.woff2') format('woff2');
+  font-weight:400; font-display:swap;
+}
+@font-face{
+  font-family:'Caviar Dreams';
+  src:url('../fonts/CaviarDreams-Bold.woff2') format('woff2');
+  font-weight:700; font-display:swap;
+}
+@font-face{
+  font-family:'Wahran';
+  src:url('../fonts/Wahran.woff2') format('woff2');
+  font-display:swap;
+}
+*/
+
+:root{
+  /* ---------- Socle : blanc, noir, rouge MO (CDC §7) ---------- */
+  --paper:        #FFFFFF;
+  --paper-2:      #FAF7F5;
+  --paper-3:      #F1EBE7;
+  --paper-4:      #E6DCD6;
+
+  --ink:          #14100F;
+  --ink-2:        #4A413E;
+  --ink-3:        #857A76;
+  --ink-4:        #A9A09C;
+
+  --rule:         #E6DED9;
+  --rule-2:       #CFC2BB;
+
+  --red:          #C61B1E;   /* rouge MO — couleur d'accent unique */
+  --red-deep:     #8E1214;
+  --red-soft:     #E4585A;
+  --red-wash:     #FBEFEF;
+
+  /* ---------- Repères éditoriaux AWAL ----------
+     Valeurs de la Charte graphique (planche « palette de couleur »).
+     Le CDC §7 cite une série légèrement différente (#6CA6D8 / #6E2C27 /
+     #FBBC53 / #74BC76). La charte fait foi ici ; l'arbitrage est porté
+     à la liste des points à valider (voir README).
+     Usage strict : pastilles, filets de catégorie, pictogrammes.
+     Jamais en aplat de fond, jamais en texte courant. */
+  --awal-histoire:    #EF7D1E;
+  --awal-recherche:   #3DBFF0;
+  --awal-jeunesse:    #FFD527;
+  --awal-patrimoine:  #4EAE33;
+  /* déclinaisons assombries, contraste AA sur blanc */
+  --awal-histoire-t:   #A0510A;
+  --awal-recherche-t:  #12688F;
+  --awal-jeunesse-t:   #7A5A00;
+  --awal-patrimoine-t: #2D6B1D;
+
+  /* ---------- Statuts (back-office uniquement) ---------- */
+  --ok:      #2D6B1D;
+  --ok-wash: #EDF5EA;
+  --warn:    #A0510A;
+  --warn-wash:#FDF2E7;
+  --stop:    #8E1214;
+  --stop-wash:#FBEFEF;
+  --info:    #12688F;
+  --info-wash:#EAF4FA;
+
+  /* ---------- Familles ---------- */
+  --font-display:'Monagh','Jost','Century Gothic','Trebuchet MS',sans-serif;
+  --font-body:'Caviar Dreams','Questrial','Century Gothic','Trebuchet MS',sans-serif;
+  --font-meta:'IBM Plex Mono',ui-monospace,'Cascadia Mono',monospace;
+  --font-ar:'Almarai','Noto Naskh Arabic',serif;
+
+  /* ---------- Échelle typographique (charte, fiche hiérarchique) ---------- */
+  --t-hero:  clamp(2.6rem, 6.2vw, 5.25rem);   /* 45pt et au-delà */
+  --t-h1:    clamp(2.1rem, 4.2vw, 3.4rem);
+  --t-h2:    clamp(1.6rem, 2.6vw, 2.25rem);   /* 30pt */
+  --t-h3:    clamp(1.18rem, 1.5vw, 1.42rem);  /* 22pt */
+  --t-h4:    1.05rem;                          /* 19pt */
+  --t-body:  1rem;
+  --t-small: .875rem;
+  --t-meta:  .72rem;
+
+  /* ---------- Rythme ---------- */
+  --sp-1:.25rem; --sp-2:.5rem;  --sp-3:.75rem; --sp-4:1rem;
+  --sp-5:1.5rem; --sp-6:2rem;   --sp-7:3rem;   --sp-8:4rem;
+  --sp-9:6rem;   --sp-10:8rem;
+
+  --wrap:1280px;
+  --wrap-narrow:760px;
+  --gutter:clamp(1.25rem, 4vw, 3.5rem);
+
+  --radius:0px;        /* parti pris : pas d'arrondi sur le site public */
+  --radius-img:2px;
+  --radius-ui:6px;     /* réservé au back-office */
+
+  /* ---------- Mouvement ----------
+     CDC : site « contemporain, humain, sensible ». Les mouvements sont
+     courts et amortis. Aucune animation ne porte d'information. */
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --dur-1:160ms;
+  --dur-2:320ms;
+  --dur-3:620ms;
+
+  --shadow-1:0 1px 2px rgba(20,16,15,.05);
+  --shadow-2:0 8px 28px -12px rgba(20,16,15,.18);
+  --shadow-3:0 22px 60px -24px rgba(20,16,15,.28);
+}
+
+/* Le site public est un site clair. Pas de thème sombre : la charte
+   repose sur la page blanche. Le back-office, lui, propose les deux. */
