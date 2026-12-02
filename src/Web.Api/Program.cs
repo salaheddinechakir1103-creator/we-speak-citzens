@@ -29,10 +29,15 @@ WebApplication app = builder.Build();
 
 app.MapEndpoints();
 
-if (app.Environment.IsDevelopment())
+// In development both are on. A hosted demo (Render) turns them on with
+// Database__ApplyMigrationsOnStartup=true and OpenApi__Enabled=true.
+if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("OpenApi:Enabled"))
 {
     app.MapOpenApiWithScalar();
+}
 
+if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Database:ApplyMigrationsOnStartup"))
+{
     await app.ApplyMigrationsAsync();
 }
 

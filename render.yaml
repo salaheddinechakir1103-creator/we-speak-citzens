@@ -1,0 +1,39 @@
+# Render blueprint — the HouseOfOrality API (.NET 10, Docker).
+# The PostgreSQL database is hosted on Neon: paste its connection string in
+# ConnectionStrings__Database when Render asks for it.
+services:
+  - type: web
+    name: we-speak-citzens-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./src/Web.Api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_HTTP_PORTS
+        value: "8080"
+      - key: PORT
+        value: "8080"
+      # Neon connection string, in the .NET form:
+      # Host=...neon.tech;Database=neondb;Username=...;Password=...;SSL Mode=Require
+      - key: ConnectionStrings__Database
+        sync: false
+      - key: Jwt__Secret
+        generateValue: true
+      - key: Jwt__Issuer
+        value: HouseOfOrality
+      - key: Jwt__Audience
+        value: we-speak-citzens
+      - key: Jwt__ExpirationInMinutes
+        value: "60"
+      - key: Cors__AllowedOrigins__0
+        value: https://we-speak-citzens.vercel.app
+      - key: Database__ApplyMigrationsOnStartup
+        value: "true"
+      - key: OpenApi__Enabled
+        value: "true"
+      - key: Seed__PartnerPassword
+        value: Partenaire2026!
