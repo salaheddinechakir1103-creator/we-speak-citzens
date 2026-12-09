@@ -1,13 +1,5 @@
-# Render blueprint — the HouseOfOrality API (.NET 10, Docker) and its
-# PostgreSQL database. New → Blueprint → this repository → Apply: nothing to type.
-# (Render's free database expires after 30 days; to keep the data longer, point
-# ConnectionStrings__Database to a Neon database instead.)
-databases:
-  - name: we-speak-citzens-db
-    plan: free
-    databaseName: houseoforality
-    user: houseoforality
-
+# HouseOfOrality API. Supply the production PostgreSQL connection string when
+# creating the blueprint so application data can outlive the API deployment.
 services:
   - type: web
     name: we-speak-citzens-api
@@ -24,11 +16,8 @@ services:
         value: "8080"
       - key: PORT
         value: "8080"
-      # Render hands the URL (postgresql://…); the API converts it for Npgsql.
       - key: ConnectionStrings__Database
-        fromDatabase:
-          name: we-speak-citzens-db
-          property: connectionString
+        sync: false
       - key: Jwt__Secret
         generateValue: true
       - key: Jwt__Issuer
@@ -43,5 +32,5 @@ services:
         value: "true"
       - key: OpenApi__Enabled
         value: "true"
-      - key: Seed__PartnerPassword
-        value: Partenaire2026!
+      - key: Seed__AdminPassword
+        generateValue: true

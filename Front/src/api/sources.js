@@ -35,7 +35,7 @@ const PAR_DEFAUT = Object.freeze({
 
 export const URLS = Object.freeze({
   [HISTORIQUE]: import.meta.env.VITE_API_URL || "http://localhost:5280/api/v1",
-  [HOO]: import.meta.env.VITE_HOO_API_URL || "http://localhost:5000/api/v1"
+  [HOO]: import.meta.env.VITE_HOO_API_URL || "http://localhost:5000"
 });
 
 function lire(chaine) {

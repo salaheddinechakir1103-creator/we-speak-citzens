@@ -120,6 +120,14 @@ dotnet test tests/ArchitectureTests/ArchitectureTests.csproj
 
 > Integration tests use Testcontainers and require Docker to be running.
 
+## Hosted deployment
+
+Deploy the API from `render.yaml` on Render. Set `ConnectionStrings__Database` to a production PostgreSQL connection string, such as the direct connection URL from Neon with `sslmode=require`. Render generates the JWT secret and the initial back-office password (`Seed__AdminPassword`). The API applies database migrations at startup. `Seed__PartnerPassword` is optional and enables the two demonstration partner accounts.
+
+In the Vercel project, set the root directory to `Front` and the production variable `VITE_HOO_API_URL` to the API origin, without an `/api/v1` suffix, then redeploy. `Cors__AllowedOrigins__0` on the API must match the Vercel site origin.
+
+Check `/health`, `/published-activities` and `/products` on the API. Check the public catalogue and sign in to the back office from the Vercel site to verify the browser connection.
+
 ## Notes
 
 - The repository targets .NET 10 by default. `Directory.Build.props` contains comments for switching to .NET 8/.NET 9 when needed.

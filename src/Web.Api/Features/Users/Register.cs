@@ -32,7 +32,8 @@ public static class Register
     {
         public async Task<Result<Guid>> Handle(Command command, CancellationToken cancellationToken)
         {
-            if (await context.Users.AnyAsync(u => u.Email == command.Email, cancellationToken))
+            if (string.Equals(command.Email, UserAccess.SuperAdminEmail, StringComparison.OrdinalIgnoreCase)
+                || await context.Users.AnyAsync(u => u.Email == command.Email, cancellationToken))
             {
                 return Result.Failure<Guid>(UserErrors.EmailNotUnique);
             }

@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using HouseOfOrality.Database;
 using System.Text.Json;
 using HouseOfOrality.Authentication;
+using HouseOfOrality.Authorization;
 using HouseOfOrality.Features.Users;
 
 namespace HouseOfOrality.Features.ActivityCatalogue;
@@ -11,10 +12,10 @@ public sealed class SeedService(
     ApplicationDbContext context,
     IPasswordHasher passwordHasher,
     IConfiguration configuration,
+    IHostEnvironment environment,
     ILogger<SeedService> logger)
 {
 #pragma warning disable S2068
-    private const string SuperAdminEmail = "superadmin@maisonoralite.org";
     private const string SuperAdminFirstName = "Super";
     private const string SuperAdminLastName = "Admin";
     private const string SuperAdminPassword = "@House0fOral1ty";
@@ -93,18 +94,22 @@ public sealed class SeedService(
             logger.LogInformation("Skipping seed: activity types already exist.");
         }
 
-        User? superAdmin = await context.Users
-            .SingleOrDefaultAsync(u => u.Email == SuperAdminEmail, cancellationToken);
-
-        if (superAdmin is null)
+        string? adminPassword = configuration["Seed:AdminPassword"];
+        if (string.IsNullOrWhiteSpace(adminPassword) && environment.IsDevelopment())
         {
-            superAdmin = new User
+            adminPassword = SuperAdminPassword;
+        }
+
+        if (!string.IsNullOrWhiteSpace(adminPassword) && !await context.Users.AnyAsync(
+                u => u.Email == UserAccess.SuperAdminEmail, cancellationToken))
+        {
+            var superAdmin = new User
             {
                 Id = Guid.NewGuid(),
-                Email = SuperAdminEmail,
+                Email = UserAccess.SuperAdminEmail,
                 FirstName = SuperAdminFirstName,
                 LastName = SuperAdminLastName,
-                PasswordHash = passwordHasher.Hash(SuperAdminPassword)
+                PasswordHash = passwordHasher.Hash(adminPassword)
             };
 
             context.Users.Add(superAdmin);
@@ -113,7 +118,7 @@ public sealed class SeedService(
             logger.LogInformation("Seed completed: SuperAdmin user created.");
         }
 
-        await PartnerPortalSeed.SeedAsync(context, passwordHasher, configuration, logger, cancellationToken);
+        await PartnerPortalSeed.SeedAsync(context, passwordHasher, configuration, environment.IsDevelopment(), logger, cancellationToken);
         await HouseOfOrality.Features.Shop.ShopSeed.SeedAsync(context, logger, cancellationToken);
     }
 }

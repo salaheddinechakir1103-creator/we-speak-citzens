@@ -27,6 +27,7 @@ internal static class PartnerPortalSeed
         ApplicationDbContext context,
         IPasswordHasher passwordHasher,
         IConfiguration configuration,
+        bool useDevelopmentPassword,
         ILogger logger,
         CancellationToken cancellationToken)
     {
@@ -43,9 +44,16 @@ internal static class PartnerPortalSeed
             return;
         }
 
-        string password = configuration["Seed:PartnerPassword"] is { Length: > 0 } configured
-            ? configured
-            : DefaultPartnerPassword;
+        string? password = configuration["Seed:PartnerPassword"];
+        if (string.IsNullOrWhiteSpace(password))
+        {
+            if (!useDevelopmentPassword)
+            {
+                return;
+            }
+
+            password = DefaultPartnerPassword;
+        }
 
         List<ActivityInstance> sessions = await context.ActivityInstances
             .Include(i => i.Activity)
