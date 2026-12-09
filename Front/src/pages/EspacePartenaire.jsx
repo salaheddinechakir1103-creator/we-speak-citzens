@@ -87,7 +87,7 @@ function Connexion() {
                 </button>
               </div>
 
-              {surHoo ? (
+              {import.meta.env.DEV && (surHoo ? (
                 <MentionDonnees>
                   <strong>Comptes de démonstration :</strong>{" "}
                   <code>atlas-voyages@partenaires.maisonoralite.org</code> ou{" "}
@@ -102,7 +102,7 @@ function Connexion() {
                   passe est comparé à une empreinte PBKDF2 par l'API ; il ne circule jamais en clair
                   ailleurs que dans ce formulaire, et n'est stocké nulle part.
                 </MentionDonnees>
-              )}
+              ))}
             </form>
 
             <p style={{ marginTop: "2rem" }}>

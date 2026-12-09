@@ -98,7 +98,7 @@ export default function Connexion() {
               </button>
             </form>
 
-            {surHoo ? (
+            {import.meta.env.DEV && (surHoo ? (
               <p className="login__hint">
                 <strong>Serveur HouseOfOrality.</strong> Le compte de développement est défini dans
                 la section <code>Seed</code> de <code>appsettings.Development.json</code>. Les droits
@@ -112,7 +112,7 @@ export default function Connexion() {
                 l'API, qui compare une empreinte PBKDF2 ; après cinq échecs, le compte se verrouille
                 un quart d'heure.
               </p>
-            )}
+            ))}
           </div>
         </div>
       </div>

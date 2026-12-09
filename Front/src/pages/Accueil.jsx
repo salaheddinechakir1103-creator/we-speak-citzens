@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import * as MO from "../lib/store.js";
+import { boutique } from "../api/index.js";
+import { useApi } from "../api/Session.jsx";
+import { useAteliers } from "../lib/ateliersEnDirect.js";
 import { useReveal } from "../lib/anim.js";
 import { img } from "../lib/images.js";
 import { periode, prix, heure } from "../lib/format.js";
@@ -12,14 +15,16 @@ import { Fleche } from "../components/Icones.jsx";
 export default function Accueil() {
   const expo = MO.useStore(() => MO.expositionEnCours());
   const evenements = MO.useStore(() => MO.prochainsEvenements(4));
-  const ateliers = MO.useStore(() => MO.list("ateliers", { publiesSeulement: true, limit: 3 }));
+  const { ateliers: ateliersPublies } = useAteliers();
+  const ateliers = ateliersPublies.slice(0, 3);
   const ressources = MO.useStore(() => MO.list("ressources", { publiesSeulement: true, limit: 3 }));
   const ouvrages = MO.useStore(() => MO.list("ouvrages", { publiesSeulement: true, limit: 4 }));
-  const produits = MO.useStore(() => MO.list("produits", { publiesSeulement: true, limit: 4 }));
+  const catalogue = useApi(() => boutique.produits({ taille: 4 }), []);
+  const produits = catalogue.donnees?.donnees || [];
   const articles = MO.useStore(() =>
     MO.list("articles", { publiesSeulement: true, sort: "datePublication", dir: "desc", limit: 3 }));
 
-  const portee = useReveal([expo?.id, evenements.length, articles.length]);
+  const portee = useReveal([expo?.id, evenements.length, ateliers.length, produits.length, articles.length]);
 
   return (
     <div ref={portee}>

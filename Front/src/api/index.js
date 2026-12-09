@@ -137,11 +137,29 @@ const boutiqueHoo = {
   },
 
   async produits(params = {}) {
-    const { data } = await clientHoo.get("/products", { params: hoo.parametresCatalogueVersHoo(params) });
+    let { categorie } = params;
+    if (/^\d+$/.test(categorie)) {
+      const libelle = MO.get("categoriesProduit", categorie)?.libelle;
+      categorie = (await boutiqueHoo.categories()).find((c) => c.libelle === libelle)?.id;
+      if (!categorie) return { donnees: [], total: 0, numeroPage: params.page ?? 1, taille: params.taille ?? 20 };
+    }
+    const { data } = await clientHoo.get("/products", {
+      params: hoo.parametresCatalogueVersHoo({ ...params, categorie })
+    });
     return hoo.pageDepuisHoo(data, hoo.produitResumeDepuisHoo);
   },
 
   async produit(id) {
+    if (/^\d+$/.test(id)) {
+      const ancien = MO.get("produits", id);
+      if (!ancien) throw new ErreurApi({ statut: 404, titre: "Produit introuvable." });
+
+      const { donnees } = await boutiqueHoo.produits({ q: ancien.titre, taille: 100 });
+      const produits = donnees.filter((p) => p.titre === ancien.titre);
+      const produit = produits.length === 1 ? produits[0] : produits.find((p) => p.image === ancien.image);
+      if (!produit) throw new ErreurApi({ statut: 404, titre: "Produit introuvable." });
+      id = produit.id;
+    }
     const { data } = await clientHoo.get(`/products/${id}`);
     return hoo.produitDepuisHoo(data);
   },
